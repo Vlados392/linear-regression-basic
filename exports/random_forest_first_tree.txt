@@ -1,0 +1,427 @@
+RANDOM FOREST: COMPLETE TEXT EXPORT
+Source: /Users/milana/Desktop/trees/random_forest.py
+scikit-learn version: 1.9.1
+Trees: 200
+Maximum allowed depth: 10
+Minimum samples per leaf: 3
+Random state: 1
+Training rows: 2672
+Input features: 29
+
+HOW TO READ THIS FILE
+Class 0 = ok. Class 1 = default.
+Each TREE section is one decision tree in the forest.
+Follow <= or > branches according to the customer feature values.
+A one-hot feature such as records=no is 1 when the category matches, and 0 otherwise.
+Leaf weights are weighted training class counts in the order [ok, default].
+A tree estimates default probability as default_weight / sum(weights).
+The forest averages those probabilities across all trees.
+The displayed class at each leaf is that individual tree's majority class.
+Every split and leaf is included; no branches have been truncated.
+
+FEATURES IN MODEL ORDER
+0: age
+1: amount
+2: assets
+3: debt
+4: expenses
+5: home=ignore
+6: home=other
+7: home=owner
+8: home=parents
+9: home=private
+10: home=rent
+11: home=unknown
+12: income
+13: job=fixed
+14: job=freelance
+15: job=others
+16: job=partime
+17: job=unknown
+18: marital=divorced
+19: marital=married
+20: marital=separated
+21: marital=single
+22: marital=unknown
+23: marital=widow
+24: price
+25: records=no
+26: records=yes
+27: seniority
+28: time
+
+========================================================================
+TREE 001 OF 200
+Depth: 10 | Leaves: 124
+========================================================================
+|--- job=partime <= 0.500000
+|   |--- income <= 59.500000
+|   |   |--- records=no <= 0.500000
+|   |   |   |--- home=parents <= 0.500000
+|   |   |   |   |--- home=owner <= 0.500000
+|   |   |   |   |   |--- income <= 9.500000
+|   |   |   |   |   |   |--- price <= 1414.000000
+|   |   |   |   |   |   |   |--- amount <= 925.000000
+|   |   |   |   |   |   |   |   |--- weights: [2.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- amount >  925.000000
+|   |   |   |   |   |   |   |   |--- weights: [0.000000, 3.000000] class: default (1)
+|   |   |   |   |   |   |--- price >  1414.000000
+|   |   |   |   |   |   |   |--- weights: [0.000000, 30.000000] class: default (1)
+|   |   |   |   |   |--- income >  9.500000
+|   |   |   |   |   |   |--- weights: [0.000000, 9.000000] class: default (1)
+|   |   |   |   |--- home=owner >  0.500000
+|   |   |   |   |   |--- age <= 44.000000
+|   |   |   |   |   |   |--- weights: [0.000000, 11.000000] class: default (1)
+|   |   |   |   |   |--- age >  44.000000
+|   |   |   |   |   |   |--- seniority <= 5.500000
+|   |   |   |   |   |   |   |--- weights: [1.000000, 5.000000] class: default (1)
+|   |   |   |   |   |   |--- seniority >  5.500000
+|   |   |   |   |   |   |   |--- weights: [3.000000, 1.000000] class: ok (0)
+|   |   |   |--- home=parents >  0.500000
+|   |   |   |   |--- weights: [1.000000, 2.000000] class: default (1)
+|   |   |--- records=no >  0.500000
+|   |   |   |--- time <= 21.000000
+|   |   |   |   |--- job=freelance <= 0.500000
+|   |   |   |   |   |--- weights: [5.000000, 5.000000] class: ok (0)
+|   |   |   |   |--- job=freelance >  0.500000
+|   |   |   |   |   |--- assets <= 2500.000000
+|   |   |   |   |   |   |--- weights: [6.000000, 3.000000] class: ok (0)
+|   |   |   |   |   |--- assets >  2500.000000
+|   |   |   |   |   |   |--- weights: [12.000000, 0.000000] class: ok (0)
+|   |   |   |--- time >  21.000000
+|   |   |   |   |--- amount <= 1125.000000
+|   |   |   |   |   |--- age <= 22.500000
+|   |   |   |   |   |   |--- weights: [3.000000, 8.000000] class: default (1)
+|   |   |   |   |   |--- age >  22.500000
+|   |   |   |   |   |   |--- age <= 31.500000
+|   |   |   |   |   |   |   |--- income <= 15.000000
+|   |   |   |   |   |   |   |   |--- marital=single <= 0.500000
+|   |   |   |   |   |   |   |   |   |--- seniority <= 0.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [3.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- seniority >  0.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [8.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- marital=single >  0.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [3.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- income >  15.000000
+|   |   |   |   |   |   |   |   |--- amount <= 950.000000
+|   |   |   |   |   |   |   |   |   |--- weights: [15.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- amount >  950.000000
+|   |   |   |   |   |   |   |   |   |--- weights: [6.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |--- age >  31.500000
+|   |   |   |   |   |   |   |--- marital=single <= 0.500000
+|   |   |   |   |   |   |   |   |--- home=owner <= 0.500000
+|   |   |   |   |   |   |   |   |   |--- expenses <= 82.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [8.000000, 14.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- expenses >  82.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [3.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- home=owner >  0.500000
+|   |   |   |   |   |   |   |   |   |--- age <= 35.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [0.000000, 4.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- age >  35.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [32.000000, 7.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- marital=single >  0.500000
+|   |   |   |   |   |   |   |   |--- weights: [2.000000, 6.000000] class: default (1)
+|   |   |   |   |--- amount >  1125.000000
+|   |   |   |   |   |--- age <= 43.500000
+|   |   |   |   |   |   |--- seniority <= 2.500000
+|   |   |   |   |   |   |   |--- home=parents <= 0.500000
+|   |   |   |   |   |   |   |   |--- home=private <= 0.500000
+|   |   |   |   |   |   |   |   |   |--- age <= 32.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [1.000000, 3.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- age >  32.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [0.000000, 25.000000] class: default (1)
+|   |   |   |   |   |   |   |   |--- home=private >  0.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [2.000000, 4.000000] class: default (1)
+|   |   |   |   |   |   |   |--- home=parents >  0.500000
+|   |   |   |   |   |   |   |   |--- weights: [3.000000, 5.000000] class: default (1)
+|   |   |   |   |   |   |--- seniority >  2.500000
+|   |   |   |   |   |   |   |--- debt <= 975.000000
+|   |   |   |   |   |   |   |   |--- assets <= 2000.000000
+|   |   |   |   |   |   |   |   |   |--- job=fixed <= 0.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [0.000000, 6.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- job=fixed >  0.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [3.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- assets >  2000.000000
+|   |   |   |   |   |   |   |   |   |--- time <= 45.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [2.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- time >  45.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [8.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- debt >  975.000000
+|   |   |   |   |   |   |   |   |--- weights: [0.000000, 5.000000] class: default (1)
+|   |   |   |   |   |--- age >  43.500000
+|   |   |   |   |   |   |--- time <= 54.000000
+|   |   |   |   |   |   |   |--- amount <= 1900.000000
+|   |   |   |   |   |   |   |   |--- seniority <= 9.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [7.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- seniority >  9.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [3.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- amount >  1900.000000
+|   |   |   |   |   |   |   |   |--- weights: [4.000000, 3.000000] class: ok (0)
+|   |   |   |   |   |   |--- time >  54.000000
+|   |   |   |   |   |   |   |--- weights: [4.000000, 4.000000] class: ok (0)
+|   |--- income >  59.500000
+|   |   |--- marital=divorced <= 0.500000
+|   |   |   |--- records=yes <= 0.500000
+|   |   |   |   |--- assets <= 3326.000000
+|   |   |   |   |   |--- marital=widow <= 0.500000
+|   |   |   |   |   |   |--- marital=married <= 0.500000
+|   |   |   |   |   |   |   |--- age <= 22.500000
+|   |   |   |   |   |   |   |   |--- amount <= 1275.000000
+|   |   |   |   |   |   |   |   |   |--- amount <= 945.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [8.000000, 11.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- amount >  945.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [19.000000, 5.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- amount >  1275.000000
+|   |   |   |   |   |   |   |   |   |--- weights: [4.000000, 8.000000] class: default (1)
+|   |   |   |   |   |   |   |--- age >  22.500000
+|   |   |   |   |   |   |   |   |--- income <= 149.500000
+|   |   |   |   |   |   |   |   |   |--- job=fixed <= 0.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [10.000000, 8.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- job=fixed >  0.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [142.000000, 36.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- income >  149.500000
+|   |   |   |   |   |   |   |   |   |--- seniority <= 0.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [3.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- seniority >  0.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [41.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |--- marital=married >  0.500000
+|   |   |   |   |   |   |   |--- amount <= 1345.000000
+|   |   |   |   |   |   |   |   |--- price <= 1450.500000
+|   |   |   |   |   |   |   |   |   |--- price <= 1332.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [213.000000, 24.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- price >  1332.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [48.000000, 19.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- price >  1450.500000
+|   |   |   |   |   |   |   |   |   |--- seniority <= 2.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [28.000000, 3.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- seniority >  2.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [111.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- amount >  1345.000000
+|   |   |   |   |   |   |   |   |--- age <= 29.500000
+|   |   |   |   |   |   |   |   |   |--- time <= 45.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [5.000000, 3.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- time >  45.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [15.000000, 25.000000] class: default (1)
+|   |   |   |   |   |   |   |   |--- age >  29.500000
+|   |   |   |   |   |   |   |   |   |--- seniority <= 4.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [10.000000, 10.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- seniority >  4.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [29.000000, 6.000000] class: ok (0)
+|   |   |   |   |   |--- marital=widow >  0.500000
+|   |   |   |   |   |   |--- amount <= 725.000000
+|   |   |   |   |   |   |   |--- weights: [4.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |--- amount >  725.000000
+|   |   |   |   |   |   |   |--- weights: [8.000000, 0.000000] class: ok (0)
+|   |   |   |   |--- assets >  3326.000000
+|   |   |   |   |   |--- assets <= 18500.000000
+|   |   |   |   |   |   |--- age <= 64.500000
+|   |   |   |   |   |   |   |--- home=private <= 0.500000
+|   |   |   |   |   |   |   |   |--- amount <= 1335.000000
+|   |   |   |   |   |   |   |   |   |--- age <= 22.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [10.000000, 5.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- age >  22.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [549.000000, 26.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- amount >  1335.000000
+|   |   |   |   |   |   |   |   |   |--- price <= 1519.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [7.000000, 7.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- price >  1519.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [137.000000, 19.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- home=private >  0.500000
+|   |   |   |   |   |   |   |   |--- amount <= 1175.000000
+|   |   |   |   |   |   |   |   |   |--- price <= 1211.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [2.000000, 6.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- price >  1211.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [14.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- amount >  1175.000000
+|   |   |   |   |   |   |   |   |   |--- weights: [25.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |   |--- age >  64.500000
+|   |   |   |   |   |   |   |--- weights: [3.000000, 3.000000] class: ok (0)
+|   |   |   |   |   |--- assets >  18500.000000
+|   |   |   |   |   |   |--- weights: [53.000000, 0.000000] class: ok (0)
+|   |   |   |--- records=yes >  0.500000
+|   |   |   |   |--- home=owner <= 0.500000
+|   |   |   |   |   |--- amount <= 875.000000
+|   |   |   |   |   |   |--- age <= 46.500000
+|   |   |   |   |   |   |   |--- age <= 30.000000
+|   |   |   |   |   |   |   |   |--- weights: [3.000000, 7.000000] class: default (1)
+|   |   |   |   |   |   |   |--- age >  30.000000
+|   |   |   |   |   |   |   |   |--- price <= 795.000000
+|   |   |   |   |   |   |   |   |   |--- seniority <= 9.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [2.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- seniority >  9.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [0.000000, 6.000000] class: default (1)
+|   |   |   |   |   |   |   |   |--- price >  795.000000
+|   |   |   |   |   |   |   |   |   |--- weights: [14.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |--- age >  46.500000
+|   |   |   |   |   |   |   |--- weights: [12.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |--- amount >  875.000000
+|   |   |   |   |   |   |--- job=freelance <= 0.500000
+|   |   |   |   |   |   |   |--- income <= 130.500000
+|   |   |   |   |   |   |   |   |--- amount <= 1475.000000
+|   |   |   |   |   |   |   |   |   |--- time <= 42.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [4.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- time >  42.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [4.000000, 33.000000] class: default (1)
+|   |   |   |   |   |   |   |   |--- amount >  1475.000000
+|   |   |   |   |   |   |   |   |   |--- weights: [0.000000, 8.000000] class: default (1)
+|   |   |   |   |   |   |   |--- income >  130.500000
+|   |   |   |   |   |   |   |   |--- seniority <= 8.500000
+|   |   |   |   |   |   |   |   |   |--- time <= 54.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [5.000000, 9.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- time >  54.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [3.000000, 17.000000] class: default (1)
+|   |   |   |   |   |   |   |   |--- seniority >  8.500000
+|   |   |   |   |   |   |   |   |   |--- price <= 1534.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [9.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- price >  1534.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [2.000000, 4.000000] class: default (1)
+|   |   |   |   |   |   |--- job=freelance >  0.500000
+|   |   |   |   |   |   |   |--- seniority <= 11.500000
+|   |   |   |   |   |   |   |   |--- weights: [0.000000, 6.000000] class: default (1)
+|   |   |   |   |   |   |   |--- seniority >  11.500000
+|   |   |   |   |   |   |   |   |--- weights: [4.000000, 0.000000] class: ok (0)
+|   |   |   |   |--- home=owner >  0.500000
+|   |   |   |   |   |--- amount <= 862.500000
+|   |   |   |   |   |   |--- seniority <= 7.500000
+|   |   |   |   |   |   |   |--- expenses <= 82.500000
+|   |   |   |   |   |   |   |   |--- amount <= 750.000000
+|   |   |   |   |   |   |   |   |   |--- weights: [17.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- amount >  750.000000
+|   |   |   |   |   |   |   |   |   |--- weights: [8.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- expenses >  82.500000
+|   |   |   |   |   |   |   |   |--- weights: [0.000000, 5.000000] class: default (1)
+|   |   |   |   |   |   |--- seniority >  7.500000
+|   |   |   |   |   |   |   |--- weights: [24.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |--- amount >  862.500000
+|   |   |   |   |   |   |--- price <= 1141.500000
+|   |   |   |   |   |   |   |--- amount <= 915.000000
+|   |   |   |   |   |   |   |   |--- weights: [2.000000, 4.000000] class: default (1)
+|   |   |   |   |   |   |   |--- amount >  915.000000
+|   |   |   |   |   |   |   |   |--- weights: [0.000000, 11.000000] class: default (1)
+|   |   |   |   |   |   |--- price >  1141.500000
+|   |   |   |   |   |   |   |--- job=fixed <= 0.500000
+|   |   |   |   |   |   |   |   |--- job=freelance <= 0.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [1.000000, 4.000000] class: default (1)
+|   |   |   |   |   |   |   |   |--- job=freelance >  0.500000
+|   |   |   |   |   |   |   |   |   |--- income <= 146.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [12.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |   |--- income >  146.000000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [6.000000, 5.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- job=fixed >  0.500000
+|   |   |   |   |   |   |   |   |--- seniority <= 2.500000
+|   |   |   |   |   |   |   |   |   |--- age <= 38.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [3.000000, 9.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- age >  38.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [4.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- seniority >  2.500000
+|   |   |   |   |   |   |   |   |   |--- price <= 1421.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [6.000000, 7.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- price >  1421.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [31.000000, 7.000000] class: ok (0)
+|   |   |--- marital=divorced >  0.500000
+|   |   |   |--- income <= 108.000000
+|   |   |   |   |--- expenses <= 50.000000
+|   |   |   |   |   |--- weights: [3.000000, 1.000000] class: ok (0)
+|   |   |   |   |--- expenses >  50.000000
+|   |   |   |   |   |--- weights: [0.000000, 6.000000] class: default (1)
+|   |   |   |--- income >  108.000000
+|   |   |   |   |--- weights: [3.000000, 1.000000] class: ok (0)
+|--- job=partime >  0.500000
+|   |--- assets <= 3750.000000
+|   |   |--- price <= 1432.000000
+|   |   |   |--- expenses <= 75.500000
+|   |   |   |   |--- debt <= 675.000000
+|   |   |   |   |   |--- marital=married <= 0.500000
+|   |   |   |   |   |   |--- home=rent <= 0.500000
+|   |   |   |   |   |   |   |--- amount <= 781.500000
+|   |   |   |   |   |   |   |   |--- age <= 28.500000
+|   |   |   |   |   |   |   |   |   |--- price <= 1012.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [4.000000, 14.000000] class: default (1)
+|   |   |   |   |   |   |   |   |   |--- price >  1012.500000
+|   |   |   |   |   |   |   |   |   |   |--- weights: [4.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |   |   |   |--- age >  28.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [4.000000, 2.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- amount >  781.500000
+|   |   |   |   |   |   |   |   |--- weights: [7.000000, 22.000000] class: default (1)
+|   |   |   |   |   |   |--- home=rent >  0.500000
+|   |   |   |   |   |   |   |--- amount <= 725.000000
+|   |   |   |   |   |   |   |   |--- weights: [0.000000, 7.000000] class: default (1)
+|   |   |   |   |   |   |   |--- amount >  725.000000
+|   |   |   |   |   |   |   |   |--- age <= 25.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [1.000000, 7.000000] class: default (1)
+|   |   |   |   |   |   |   |   |--- age >  25.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [1.000000, 4.000000] class: default (1)
+|   |   |   |   |   |--- marital=married >  0.500000
+|   |   |   |   |   |   |--- assets <= 1250.000000
+|   |   |   |   |   |   |   |--- amount <= 1015.000000
+|   |   |   |   |   |   |   |   |--- income <= 139.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [8.000000, 10.000000] class: default (1)
+|   |   |   |   |   |   |   |   |--- income >  139.500000
+|   |   |   |   |   |   |   |   |   |--- weights: [5.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |   |   |--- amount >  1015.000000
+|   |   |   |   |   |   |   |   |--- weights: [1.000000, 6.000000] class: default (1)
+|   |   |   |   |   |   |--- assets >  1250.000000
+|   |   |   |   |   |   |   |--- seniority <= 2.500000
+|   |   |   |   |   |   |   |   |--- weights: [0.000000, 9.000000] class: default (1)
+|   |   |   |   |   |   |   |--- seniority >  2.500000
+|   |   |   |   |   |   |   |   |--- weights: [2.000000, 4.000000] class: default (1)
+|   |   |   |   |--- debt >  675.000000
+|   |   |   |   |   |--- weights: [4.000000, 1.000000] class: ok (0)
+|   |   |   |--- expenses >  75.500000
+|   |   |   |   |--- weights: [0.000000, 16.000000] class: default (1)
+|   |   |--- price >  1432.000000
+|   |   |   |--- home=owner <= 0.500000
+|   |   |   |   |--- age <= 23.500000
+|   |   |   |   |   |--- weights: [0.000000, 9.000000] class: default (1)
+|   |   |   |   |--- age >  23.500000
+|   |   |   |   |   |--- income <= 163.000000
+|   |   |   |   |   |   |--- home=rent <= 0.500000
+|   |   |   |   |   |   |   |--- age <= 24.500000
+|   |   |   |   |   |   |   |   |--- weights: [2.000000, 4.000000] class: default (1)
+|   |   |   |   |   |   |   |--- age >  24.500000
+|   |   |   |   |   |   |   |   |--- weights: [0.000000, 19.000000] class: default (1)
+|   |   |   |   |   |   |--- home=rent >  0.500000
+|   |   |   |   |   |   |   |--- price <= 1776.000000
+|   |   |   |   |   |   |   |   |--- weights: [1.000000, 11.000000] class: default (1)
+|   |   |   |   |   |   |   |--- price >  1776.000000
+|   |   |   |   |   |   |   |   |--- weights: [1.000000, 2.000000] class: default (1)
+|   |   |   |   |   |--- income >  163.000000
+|   |   |   |   |   |   |--- weights: [2.000000, 2.000000] class: ok (0)
+|   |   |   |--- home=owner >  0.500000
+|   |   |   |   |--- weights: [1.000000, 5.000000] class: default (1)
+|   |--- assets >  3750.000000
+|   |   |--- age <= 31.500000
+|   |   |   |--- debt <= 1250.000000
+|   |   |   |   |--- home=owner <= 0.500000
+|   |   |   |   |   |--- home=parents <= 0.500000
+|   |   |   |   |   |   |--- weights: [4.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |--- home=parents >  0.500000
+|   |   |   |   |   |   |--- time <= 54.000000
+|   |   |   |   |   |   |   |--- weights: [7.000000, 0.000000] class: ok (0)
+|   |   |   |   |   |   |--- time >  54.000000
+|   |   |   |   |   |   |   |--- weights: [4.000000, 1.000000] class: ok (0)
+|   |   |   |   |--- home=owner >  0.500000
+|   |   |   |   |   |--- weights: [9.000000, 0.000000] class: ok (0)
+|   |   |   |--- debt >  1250.000000
+|   |   |   |   |--- price <= 1389.500000
+|   |   |   |   |   |--- weights: [5.000000, 3.000000] class: ok (0)
+|   |   |   |   |--- price >  1389.500000
+|   |   |   |   |   |--- weights: [3.000000, 1.000000] class: ok (0)
+|   |   |--- age >  31.500000
+|   |   |   |--- assets <= 9250.000000
+|   |   |   |   |--- records=no <= 0.500000
+|   |   |   |   |   |--- weights: [2.000000, 3.000000] class: default (1)
+|   |   |   |   |--- records=no >  0.500000
+|   |   |   |   |   |--- time <= 42.000000
+|   |   |   |   |   |   |--- weights: [3.000000, 1.000000] class: ok (0)
+|   |   |   |   |   |--- time >  42.000000
+|   |   |   |   |   |   |--- home=owner <= 0.500000
+|   |   |   |   |   |   |   |--- weights: [3.000000, 3.000000] class: ok (0)
+|   |   |   |   |   |   |--- home=owner >  0.500000
+|   |   |   |   |   |   |   |--- amount <= 1125.000000
+|   |   |   |   |   |   |   |   |--- weights: [0.000000, 9.000000] class: default (1)
+|   |   |   |   |   |   |   |--- amount >  1125.000000
+|   |   |   |   |   |   |   |   |--- weights: [1.000000, 3.000000] class: default (1)
+|   |   |   |--- assets >  9250.000000
+|   |   |   |   |--- weights: [4.000000, 1.000000] class: ok (0)
+
